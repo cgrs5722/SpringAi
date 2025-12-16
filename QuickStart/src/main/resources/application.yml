@@ -1,12 +1,11 @@
 server:
   port: 8080
-logging:
-  # 配置指定包及其子包下的所有类的日志级别为debug
-  level:
-    at.guigu: debug
-  # 配置日志输出的时间戳格式
-  pattern:
-    dateformat: MM-dd HH:mm:ss:SSS
+  servlet:
+    # 避免流式响应乱码
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
 
 spring:
   application:
@@ -20,3 +19,12 @@ spring:
       chat:
         options:
           model: glm-4.5 #配置模型名称及版本
+
+
+logging:
+  # 配置指定包及其子包下的所有类的日志级别为debug
+  level:
+    at.guigu: debug
+  # 配置日志输出的时间戳格式
+  pattern:
+    dateformat: MM-dd HH:mm:ss:SSS
