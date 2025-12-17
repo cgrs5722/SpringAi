@@ -13,7 +13,7 @@ spring:
     name: quick-start
   ai:
     zhipuai:
-      # 配置API Key
+      # 配置API Key---替换为自己的密钥
       api-key: 3cgrs572f6ef770a89d4187ab6c8cd0ef8004ad.iSxAQRG0eOGDzrvF
       #配置模型地址
       base-url: "https://open.bigmodel.cn/api/paas"
@@ -21,8 +21,10 @@ spring:
         options:
           model: glm-4.5 #配置模型名称及版本
     deepseek:
+      # 配置API Key---替换为自己的密钥
       api-key: scgrs572k-e56436b8b374498ab0bb51157743468d
+      #配置模型地址
       base-url: "https://api.deepseek.com"
       chat:
         options:
-          model: deepseek-chat
+          model: deepseek-chat #配置模型名称及版本
