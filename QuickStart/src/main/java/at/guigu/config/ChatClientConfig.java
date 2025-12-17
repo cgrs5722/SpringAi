@@ -1,6 +1,8 @@
 package at.guigu.config;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.deepseek.DeepSeekChatModel;
+import org.springframework.ai.zhipuai.ZhiPuAiChatModel;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -8,11 +10,22 @@ import org.springframework.context.annotation.Configuration;
 public class ChatClientConfig {
 
     /**
-     * 创建一个默认的ChatClient，使用默认的ChatModel
+     * 创建一个自定义的ChatClient，使用自定义的ChatModel
+     * 使用智谱AI模型
      */
-    @Bean("defaultChatClient")
-    public ChatClient defaultChatClient(ChatClient.Builder builder) {
-        return builder.build();
+    @Bean("zhipuChatClient")
+    public ChatClient zhipuChatClient(ZhiPuAiChatModel chatModel) {
+        return ChatClient.builder(chatModel)
+                .build();
     }
 
+    /**
+     * 创建一个自定义的ChatClient，使用自定义的ChatModel
+     * 使用DeepSeek模型
+     */
+    @Bean("deepSeekChatClient")
+    public ChatClient deepSeekChatClient(DeepSeekChatModel chatModel) {
+        return ChatClient.builder(chatModel)
+                .build();
+    }
 }
