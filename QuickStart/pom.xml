@@ -23,7 +23,6 @@
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-starter-model-zhipuai</artifactId>
         </dependency>
-
     </dependencies>
 
 </project>
