@@ -1,5 +1,11 @@
 server:
   port: 8080
+  servlet:
+    # 避免流式响应乱码
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
 logging:
   # 配置指定包及其子包下的所有类的日志级别为debug
   level:

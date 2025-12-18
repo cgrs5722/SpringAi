@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Flux;
+
 import java.util.List;
 
 @RestController
@@ -95,4 +97,23 @@ public class ZhipuChatClientController {
                 .chatResponse(); // 返回类型是`ChatResponse`
     }
     */
+
+    /**
+     * 响应数据流式返回
+     */
+    @GetMapping(value = "/getStreamText")
+    public Flux<String> getStreamText(@RequestParam(name = "query") String query) {
+        // 配置模型参数
+        ZhiPuAiChatOptions chatOptions = ZhiPuAiChatOptions.builder()
+                .maxTokens(15536)
+                .temperature(0.0)
+                .model("glm-4.5")
+                .build();
+        return chatClient.prompt()
+                .system("你是一个有用的AI助手。") // 配置消息message的角色role为system，并设置提示词
+                .user(query)
+                .options(chatOptions)
+                .stream()
+                .content();
+    }
 }
