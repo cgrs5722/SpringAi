@@ -5,12 +5,14 @@ import at.guigu.advisor.SGCallAdvisor2;
 import jakarta.annotation.Resource;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.zhipuai.ZhiPuAiChatOptions;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Flux;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("zhipuai")
@@ -21,7 +23,7 @@ public class ZhipuChatController {
     private ChatClient chatClient;
 
     @GetMapping("/simpleChat")
-    public String simpleChat(@RequestParam(name = "query") String query) {
+    public Flux<String> simpleChat(@RequestParam(name = "query") String query) {
         // 配置模型参数
         ZhiPuAiChatOptions chatOptions = ZhiPuAiChatOptions.builder()
                 .maxTokens(15536)
@@ -34,12 +36,12 @@ public class ZhipuChatController {
                 .user(query) // 配置消息message的角色role为user，并设置提示词
                 .options(chatOptions) // 配置模型参数
                 .advisors(new SGCallAdvisor1(), new SGCallAdvisor2()) // 配置增强链
-                .call() // 模型调用
+                .stream() // 调用大模型并获取流式响应
                 .content(); // 获取文本数据
     }
     /*等同于
     @GetMapping("/simpleChat")
-    public String simpleChat(@RequestParam(name = "query") String query) {
+    public Flux<String> simpleChat(@RequestParam(name = "query") String query) {
         // 配置messages
         SystemMessage systemMessage = new SystemMessage("你是一个有用的AI助手。");
         UserMessage userMessage = new UserMessage(query);
@@ -54,8 +56,7 @@ public class ZhipuChatController {
         Prompt prompt = new Prompt(List.of(systemMessage, userMessage), chatOptions);
         return chatClient.prompt(prompt)
                 .advisors(new SGCallAdvisor1(), new SGCallAdvisor2()) // 配置增强链
-                // 调用大模型
-                .call()
+                .stream() // 调用大模型并获取流式数据
                 .content(); // 获取文本数据
     }
     */
