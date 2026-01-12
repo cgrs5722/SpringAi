@@ -13,7 +13,7 @@ spring:
   ai:
     zhipuai:
       # 配置API Key---替换为自己的密钥
-      api-key: 3f6ef770a89d4187ab6c8cd0ef8004ad.iSxAQRG0eOGDzrvF
+      api-key: 3cgrs572f6ef770a89d4187ab6c8cd0ef8004ad.iSxAQRG0eOGDzrvF
       #配置模型地址
       base-url: "https://open.bigmodel.cn/api/paas"
       chat:
