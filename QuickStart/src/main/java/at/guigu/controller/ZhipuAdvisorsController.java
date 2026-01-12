@@ -15,7 +15,7 @@ import reactor.core.publisher.Flux;
 @RestController
 @RequestMapping("zhipuai")
 @RequiredArgsConstructor
-public class ZhipuChatController {
+public class ZhipuAdvisorsController {
 
     @Resource(name = "defaultChatClient")
     private ChatClient chatClient;
