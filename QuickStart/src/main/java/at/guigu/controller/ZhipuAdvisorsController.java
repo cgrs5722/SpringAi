@@ -5,7 +5,6 @@ import at.guigu.advisor.SGCallAdvisor2;
 import jakarta.annotation.Resource;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.zhipuai.ZhiPuAiChatOptions;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("zhipuai")
 @RequiredArgsConstructor
-public class ZhipuChatController {
+public class ZhipuAdvisorsController {
 
     @Resource(name = "defaultChatClient")
     private ChatClient chatClient;
