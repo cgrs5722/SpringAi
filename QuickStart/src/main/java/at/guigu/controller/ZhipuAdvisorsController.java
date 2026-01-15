@@ -1,7 +1,6 @@
 package at.guigu.controller;
 
-import at.guigu.advisor.SGCallAdvisor1;
-import at.guigu.advisor.SGCallAdvisor2;
+import at.guigu.advisor.SimpleMessageChatMemoryAdvisor;
 import jakarta.annotation.Resource;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
@@ -19,8 +18,8 @@ public class ZhipuAdvisorsController {
     @Resource(name = "defaultChatClient")
     private ChatClient chatClient;
 
-    @GetMapping("/simpleChat")
-    public String simpleChat(@RequestParam(name = "query") String query) {
+    @GetMapping("/simpleMessageChatMemoryAdvisor")
+    public String simpleMessageChatMemoryAdvisor(@RequestParam(name = "query") String query, @RequestParam(name = "conversationId") String conversationId) {
         // 配置模型参数
         ZhiPuAiChatOptions chatOptions = ZhiPuAiChatOptions.builder()
                 .maxTokens(15536)
@@ -32,13 +31,14 @@ public class ZhipuAdvisorsController {
                 .system("你是一个有用的AI助手。") // 配置消息message的角色role为system，并设置提示词
                 .user(query) // 配置消息message的角色role为user，并设置提示词
                 .options(chatOptions) // 配置模型参数
-                .advisors(new SGCallAdvisor1(), new SGCallAdvisor2()) // 配置增强链
+                .advisors(advisorSpec -> advisorSpec.param("conversationId",conversationId)) // 将前端传入的当前用户的会话id存入当前Chat请求（即聊天请求）的上下文容器
+                .advisors(new SimpleMessageChatMemoryAdvisor()) // 配置增强链
                 .call() // 模型调用
                 .content(); // 获取文本数据
     }
     /*等同于
-    @GetMapping("/simpleChat")
-    public String simpleChat(@RequestParam(name = "query") String query) {
+    @GetMapping("/simpleMessageChatMemoryAdvisor")
+    public String simpleMessageChatMemoryAdvisor(@RequestParam(name = "query") String query) {
         // 配置messages
         SystemMessage systemMessage = new SystemMessage("你是一个有用的AI助手。");
         UserMessage userMessage = new UserMessage(query);
@@ -52,7 +52,8 @@ public class ZhipuAdvisorsController {
 
         Prompt prompt = new Prompt(List.of(systemMessage, userMessage), chatOptions);
         return chatClient.prompt(prompt)
-                .advisors(new SGCallAdvisor1(), new SGCallAdvisor2()) // 配置增强链
+                .advisors(advisorSpec -> advisorSpec.param("conversationId",conversationId)) // 将前端传入的当前用户的会话id存入当前Chat请求（即聊天请求）的上下文容器
+                .advisors(new SimpleMessageChatMemoryAdvisor()) // 配置增强链
                 // 调用大模型
                 .call()
                 .content(); // 获取文本数据
