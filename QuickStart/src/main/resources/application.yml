@@ -1,5 +1,11 @@
 server:
   port: 8080
+  servlet:
+    # 避免流式响应乱码
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
 
 spring:
   application:
@@ -13,6 +19,9 @@ spring:
       chat:
         options:
           model: glm-4.5 #配置模型名称及版本
+  http:
+    client:
+      read-timeout: 1000000 # 客户端等待服务器响应的最长时间，超过这个时间会抛出超时异常 单位：ms
 
 logging:
   # 配置指定包及其子包下的所有类的日志级别为debug
