@@ -3,6 +3,7 @@ package at.guigu.config;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
+import org.springframework.ai.chat.memory.InMemoryChatMemoryRepository;
 import org.springframework.ai.chat.memory.MessageWindowChatMemory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,7 +18,9 @@ public class ChatClientConfig {
     @Bean("defaultChatClient")
     public ChatClient defaultChatClient(ChatClient.Builder builder) {
         // Step1：创建ChatMemory对象---使用的是其实现类MessageWindowChatMemory
-        ChatMemory chatMemory = MessageWindowChatMemory.builder().build();
+        ChatMemory chatMemory = MessageWindowChatMemory.builder()
+                .build();
+        // 等同于ChatMemory chatMemory = MessageWindowChatMemory.builder().chatMemoryRepository(new InMemoryChatMemoryRepository()).build();
 
         // Step2：创建MessageChatMemoryAdvisor对象，并将对话记忆ChatMemory对象注入到Advisor中
         MessageChatMemoryAdvisor messageChatMemoryAdvisor = MessageChatMemoryAdvisor.builder(chatMemory).build();
