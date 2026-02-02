@@ -10,8 +10,7 @@
     <packaging>pom</packaging>
 
     <modules>
-
-        <module>QuickStart</module>
+        <module>RagQuickStart</module>
     </modules>
 
     <properties>
