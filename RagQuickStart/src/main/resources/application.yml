@@ -32,6 +32,6 @@ spring:
         index: rag_index  # Redis向量索引名称
   data:
     redis:
-      host: 192.168.204.129 # redis服务器地址
+      host: 192.168.204.130 # redis服务器地址
       port: 6380 # redis服务器连接端口
       password: 123456 # redis密码
