@@ -7,10 +7,9 @@
         <groupId>at.guigu</groupId>
         <artifactId>SpringAi</artifactId>
         <version>1.0-SNAPSHOT</version>
-        <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>QuickStart</artifactId>
+    <artifactId>RagQuickStart</artifactId>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
@@ -19,9 +18,15 @@
     </properties>
 
     <dependencies>
+        <!--智谱AI坐标-->
         <dependency>
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-starter-model-zhipuai</artifactId>
+        </dependency>
+        <!--redis-stack相关坐标-->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-vector-store-redis</artifactId>
         </dependency>
     </dependencies>
 
