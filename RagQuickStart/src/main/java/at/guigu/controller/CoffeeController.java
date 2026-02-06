@@ -86,7 +86,7 @@ public class CoffeeController {
 
         // Step4-2：将问题和检索到的上下文一起发送给AI模型生成回答
         return chatClient.prompt()
-                .system("你是三更咖啡的服务员，你需要回答用户的问题.")
+                .system("你是向阳咖啡店的服务员，你需要回答用户的问题.")
                 .user(question)
                 .call()
                 .content();
