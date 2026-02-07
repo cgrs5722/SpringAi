@@ -1,5 +1,6 @@
 package at.guigu.config;
 
+import at.guigu.utils.toolcalling.TimeTools;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor;
 import org.springframework.ai.rag.retrieval.search.VectorStoreDocumentRetriever;
@@ -31,6 +32,7 @@ public class ChatClientConfig {
             // 作用：每次提问时，都会自动从向量数据库中获取相关数据，并结合问题一起传给LLM，由LLM进行回答
         return builder
                .defaultAdvisors(retrievalAugmentationAdvisor)
+               .defaultTools(new TimeTools()) // 给ChatClient配置默认的工具类TimeTools
                .build();
     }
 }

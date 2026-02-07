@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
@@ -88,6 +89,7 @@ public class CoffeeController {
         return chatClient.prompt()
                 .system("你是向阳咖啡店的服务员，你需要回答用户的问题.")
                 .user(question)
+//                .tools(new TimeTools()) // 给ChatClient配置默认的工具类TimeTools---由于在配置类ChatClientConfig中已经配置了默认的工具类TimeTools，所以这里可以省略
                 .call()
                 .content();
     }
