@@ -6,6 +6,7 @@ import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.document.Document;
+import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,6 +29,10 @@ public class CoffeeController {
 
     // Step2：注入大语言模型客户端对象
     private final ChatClient chatClient;
+
+    // 注入MCP Server提供的Bean，以便于MCP Client可使用MCP Server
+    // 注意：在配置类中已进行了配置，此处写出来是为了演示第二种方式
+    private ToolCallbackProvider toolCallbackProvider;
 
     // Step3：新增数据存储的方法---将csv文件数据存储数据到向量数据库
     @GetMapping("/import")
@@ -89,7 +94,9 @@ public class CoffeeController {
         return chatClient.prompt()
                 .system("你是向阳咖啡店的服务员，你需要回答用户的问题.")
                 .user(question)
-//                .tools(new TimeTools()) // 给ChatClient配置默认的工具类TimeTools---由于在配置类ChatClientConfig中已经配置了默认的工具类TimeTools，所以这里可以省略
+                // 给ChatClient配置MCP Server---可大模型会自动使用其提供的工具类
+//                .toolCallbacks(toolCallbackProvider.getToolCallbacks()) // 注意：在配置类中已进行了配置，此处写出来是为了演示第二种方式
+//                .tools(new TimeTools()) // 给ChatClient配置的原有本地的工具类TimeTools---由于在配置类ChatClientConfig中已经配置了默认的工具类TimeTools，所以这里可以省略
                 .call()
                 .content();
     }

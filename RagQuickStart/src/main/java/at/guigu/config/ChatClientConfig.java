@@ -1,9 +1,9 @@
 package at.guigu.config;
 
-import at.guigu.utils.toolcalling.TimeTools;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor;
 import org.springframework.ai.rag.retrieval.search.VectorStoreDocumentRetriever;
+import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,7 +16,7 @@ public class ChatClientConfig {
      * 注意：若只有这一个ChatClient，则可省略Bean注解的name/value属性
      */
     @Bean("defaultChatClient")
-    public ChatClient defaultChatClient(ChatClient.Builder builder, VectorStore vectorStore) {
+    public ChatClient defaultChatClient(ChatClient.Builder builder, VectorStore vectorStore, ToolCallbackProvider toolCallbackProvider) {
         // Step1：创建一个检索向量数据库的文档检索器对象
         VectorStoreDocumentRetriever vectorStoreDocumentRetriever = VectorStoreDocumentRetriever.builder()
                 .vectorStore(vectorStore) // 指定存储到向量数据库的向量存储对象
@@ -32,7 +32,8 @@ public class ChatClientConfig {
             // 作用：每次提问时，都会自动从向量数据库中获取相关数据，并结合问题一起传给LLM，由LLM进行回答
         return builder
                .defaultAdvisors(retrievalAugmentationAdvisor)
-               .defaultTools(new TimeTools()) // 给ChatClient配置默认的工具类TimeTools
+                .defaultToolCallbacks(toolCallbackProvider.getToolCallbacks()) // 给ChatClient配置MCP Server---可大模型会自动使用其提供的工具类
+//               .defaultTools(new TimeTools()) // 给ChatClient配置的原有的本地工具类TimeTools，并非MCP Server提供
                .build();
     }
 }

@@ -18,6 +18,12 @@
     </properties>
 
     <dependencies>
+        <!--启动类相关依赖：spring-boot-starter-web-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
         <!--智谱AI坐标-->
         <dependency>
             <groupId>org.springframework.ai</groupId>
@@ -40,6 +46,12 @@
         <dependency>
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-rag</artifactId>
+        </dependency>
+
+        <!--MCP Client相关依赖-->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-mcp-client-webflux</artifactId>
         </dependency>
     </dependencies>
 
