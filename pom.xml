@@ -11,6 +11,7 @@
 
     <modules>
         <module>RagQuickStart</module>
+        <module>McpQuickStart</module>
     </modules>
 
     <properties>
@@ -29,11 +30,6 @@
     </properties>
 
     <dependencies>
-        <!--启动类相关依赖：spring-boot-starter-web-->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
         <!--springbootTest坐标-->
         <dependency>
             <groupId>org.springframework.boot</groupId>

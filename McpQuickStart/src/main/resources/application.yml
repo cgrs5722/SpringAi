@@ -1,0 +1,13 @@
+server:
+  port: 8181
+logging:
+  # 配置指定包及其子包下的所有类的日志级别为debug
+  level:
+    at.guigu: debug
+  # 配置日志输出的时间戳格式
+  pattern:
+    dateformat: MM-dd HH:mm:ss:SSS
+
+spring:
+  application:
+    name: mcp-quick-start
