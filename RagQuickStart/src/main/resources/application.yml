@@ -37,6 +37,9 @@ spring:
           connections:
             server1:
               url: http://localhost:8181 #MCP Server地址
+            fetcher-mcp:
+              # 开源MCP Server地址--由于是在Docker容器中启动所以ip地址即为容器ip
+              url: http://192.168.204.130:3000 # 端口号为该开源MCP默认端口号
   http:
     client:
       read-timeout: 100000 # 请求超时时间(ms)
