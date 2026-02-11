@@ -6,10 +6,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @Slf4j
 @SpringBootApplication
-public class QuickStartApplication {
+public class GraphQuickStartApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(QuickStartApplication.class, args);
-        log.info("QuickStartApplication Running...");
+        SpringApplication.run(GraphQuickStartApplication.class, args);
+        log.info("GraphQuickStartApplication Running...");
     }
 }

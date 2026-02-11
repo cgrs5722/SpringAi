@@ -8,15 +8,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("zhipuai")
+@RequestMapping("graph")
 @RequiredArgsConstructor
-public class ZhipuChatController {
+public class GraphController {
 
-    private final ChatModel chatModel;
 
-    @GetMapping("/simple")
-    public String simpleChat(@RequestParam(name = "query") String query) {
-        // 调用ChatModel的call方法传入问题完成模型调用
-        return chatModel.call(query);
-    }
+
 }

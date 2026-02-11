@@ -10,7 +10,7 @@ logging:
 
 spring:
   application:
-    name: quick-start
+    name: graph-quick-start
   ai:
     zhipuai:
       # 配置API Key---替换为自己的密钥

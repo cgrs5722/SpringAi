@@ -11,7 +11,7 @@
 
     <modules>
 
-        <module>QuickStart</module>
+        <module>GraphQuickStart</module>
     </modules>
 
     <properties>
