@@ -20,7 +20,7 @@ public class GraphConfigCopy {
 
     @Bean
     public CompiledGraph quickStartGraph() throws GraphStateException {
-        // Step1：利用键策略工厂定义状态图的键以及键的更新策略
+        // Step1：利用键策略工厂定义图中的状态有哪些数据以及这些数据的更新策略
             // KeyStrategy接口中有三个实现类：ReplaceStrategy、AddStrategy、AppendStrategy
             // 分别对应替换、追加、合并
         KeyStrategyFactory keyStrategyFactory = () -> Map.of("input1",new ReplaceStrategy(), "input2",new ReplaceStrategy());
@@ -30,10 +30,10 @@ public class GraphConfigCopy {
 
         // Step3：定义节点---参数为节点名称id和节点动作AsyncNodeAction
         *//*节点动作AsyncNodeAction是一个接口，分析可知重写其apply方法即可对节点动作进行设计*//*
-            // Step3-1：定义第一个节点并设置节点动作---给两个键赋值
+            // Step3-1：定义第一个节点并设置节点动作---给两个状态赋值
         stateGraph.addNode("node1", node_async(state -> Map.of("input1",1, "input2",1)));
-            // Step3-2：定义第二个节点并设置节点动作---给两个键赋值
-            // 注意：由于最初设置的两个节点的键策略都是ReplaceStrategy，因此会覆盖掉之前设置的值
+            // Step3-2：定义第二个节点并设置节点动作---给两个状态赋值
+            // 注意：由于最初设置的两个状态的数据更新策略都是ReplaceStrategy，因此会覆盖掉之前的数据
         stateGraph.addNode("node2", node_async(state -> Map.of("input1",2, "input2",2)));
 
         // Step4：定义边

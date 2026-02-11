@@ -14,7 +14,7 @@ public class GraphConfig {
 
     @Bean
     public CompiledGraph quickStartGraph() throws GraphStateException {
-        // Step1：利用键策略工厂定义状态图的键以及键的更新策略
+        // Step1：利用键策略工厂定义图中的状态有哪些数据以及这些数据的更新策略
             // KeyStrategy接口中有三个实现类：ReplaceStrategy、AddStrategy、AppendStrategy
             // 分别对应替换、追加、合并
         KeyStrategyFactory keyStrategyFactory = new KeyStrategyFactory() {
@@ -32,7 +32,7 @@ public class GraphConfig {
         /*节点动作AsyncNodeAction是一个接口，分析可知重写其apply方法即可对节点动作进行设计*/
             // Step3-1：定义第一个节点
         stateGraph.addNode("node1", node_async(new NodeAction() {
-            // 节点动作：给两个键赋值
+            // 节点动作：给两个状态赋值
             @Override
             public Map<String, Object> apply(OverAllState state) throws Exception {
                 return Map.of("input1",1,
@@ -41,7 +41,7 @@ public class GraphConfig {
         }));
             // Step3-2：定义第二个节点
         stateGraph.addNode("node2", node_async(new NodeAction() {
-            // 节点动作：给两个键赋值--注意：由于最初设置的两个节点的键策略都是ReplaceStrategy，因此会覆盖掉之前设置的值
+            // 节点动作：给两个状态赋值--注意：由于最初设置的两个状态的数据更新策略都是ReplaceStrategy，因此会覆盖掉之前的数据
             @Override
             public Map<String, Object> apply(OverAllState state) throws Exception {
                 return Map.of("input1",2,
