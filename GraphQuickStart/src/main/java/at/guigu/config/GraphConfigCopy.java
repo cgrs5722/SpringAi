@@ -25,6 +25,8 @@ public class GraphConfigCopy {
             // 分别对应替换、追加、合并
         KeyStrategyFactory keyStrategyFactory = () -> Map.of("input1",new ReplaceStrategy(), "input2",new ReplaceStrategy());
 
+        // 等同于：KeyStrategyFactory keyStrategyFactory = () -> Map.of("input1", KeyStrategy.REPLACE, "input2", KeyStrategy.REPLACE);
+
         // Step2：定义状态图---参数为状态图名称和键策略工厂
         StateGraph stateGraph = new StateGraph("quickStartGraph", keyStrategyFactory);
 

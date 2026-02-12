@@ -25,6 +25,17 @@ public class GraphConfig {
             }
         };
 
+        /* 可直接使用KeyStrategy接口中所定义的静态常量来设置数据的更新策略
+        等同于
+        KeyStrategyFactory keyStrategyFactory = new KeyStrategyFactory() {
+            @Override
+            public Map<String, KeyStrategy> apply() {
+                return Map.of("input1", KeyStrategy.REPLACE,
+                        "input2", KeyStrategy.REPLACE);
+            }
+        };
+        */
+
         // Step2：定义状态图---参数为状态图名称和键策略工厂
         StateGraph stateGraph = new StateGraph("quickStartGraph", keyStrategyFactory);
 
