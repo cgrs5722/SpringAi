@@ -36,10 +36,10 @@ public class GraphConfig {
         };
         */
 
-        // Step2：定义状态图---参数为状态图名称和键策略工厂
+        // Step2：创建状态图实例---参数为状态图名称和键策略工厂
         StateGraph stateGraph = new StateGraph("quickStartGraph", keyStrategyFactory);
 
-        // Step3：定义节点---参数为节点名称id和节点动作AsyncNodeAction
+        // Step3：定义状态图中的节点---参数为节点名称id和节点动作AsyncNodeAction
         /*节点动作AsyncNodeAction是一个接口，分析可知重写其apply方法即可对节点动作进行设计*/
             // Step3-1：定义第一个节点
         stateGraph.addNode("node1", node_async(new NodeAction() {
@@ -60,7 +60,7 @@ public class GraphConfig {
             }
         }));
 
-        // Step4：定义边
+        // Step4：定义状态图中的边
         // Step4-2：开始节点指向第一个节点
         stateGraph.addEdge(StateGraph.START,"node1");
         // Step4-2：第一个节点指向第二个节点
