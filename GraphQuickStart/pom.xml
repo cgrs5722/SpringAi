@@ -19,9 +19,16 @@
     </properties>
 
     <dependencies>
+        <!--质谱AI坐标-->
         <dependency>
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-starter-model-zhipuai</artifactId>
+        </dependency>
+
+        <!--Graph坐标-->
+        <dependency>
+            <groupId>com.alibaba.cloud.ai</groupId>
+            <artifactId>spring-ai-alibaba-graph-core</artifactId>
         </dependency>
 
     </dependencies>
