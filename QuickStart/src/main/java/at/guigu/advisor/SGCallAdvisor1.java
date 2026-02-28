@@ -19,8 +19,9 @@ public class SGCallAdvisor1 implements StreamAdvisor {
     public Flux<ChatClientResponse> adviseStream(ChatClientRequest chatClientRequest, StreamAdvisorChain streamAdvisorChain) {
         log.info("SGCallAdvisor1 增强请求");
         /*--------增强请求逻辑代码---------*/
-        Flux<ChatClientResponse> chatClientResponseFlux = streamAdvisorChain.nextStream(chatClientRequest);// 放行请求到下一个advisor，并接收下一个advisor传来的响应
-        log.info("SGCallAdvisor1 获取响应");
+        Flux<ChatClientResponse> chatClientResponseFlux = streamAdvisorChain.nextStream(chatClientRequest) // 放行请求到下一个advisor，并接收下一个advisor传来的响应
+//                .doOnNext(response -> log.info("SGCallAdvisor1 处理单个响应"))
+                .doOnComplete(() -> log.info("SGCallAdvisor1 响应流完成"));
         /*--------响应处理逻辑代码---------*/
         return chatClientResponseFlux;
     }
