@@ -25,7 +25,7 @@ public class SentenceConstructionNode implements NodeAction {
         promptTemplate.add("word", word);
 
         // Step4:执行AI调用并获取结果
-        String result = this.chatClient.prompt().user(promptTemplate.render()).call().content();
+        String result = chatClient.prompt().user(promptTemplate.render()).call().content();
 
         // Step5:返回结果，将被合并到工作流状态中
         return Map.of("sentence", result);
