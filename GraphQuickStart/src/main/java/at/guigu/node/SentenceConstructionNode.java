@@ -32,17 +32,17 @@ public class SentenceConstructionNode implements NodeAction {
         String word = state.value("word", "");
 
         // Step2:创建提示词模板，定义AI任务
-        // Step2-1:系统提示词模板
+            // Step2-1:系统提示词模板
         SystemPromptTemplate systemPromptTemplate = (SystemPromptTemplate) SystemPromptTemplate.builder()
                 .template("你是一个英语造句专家，能够基于给定的单词进行造句。要求只返回最终造好的句子，不要返回其他信息。")
                 .build();
         // 等同于SystemPromptTemplate systemPromptTemplate1 = new SystemPromptTemplate("你是一个英语造句专家，能够基于给定的单词进行造句。要求只返回最终造好的句子，不要返回其他信息。");
-        // Step2-2:用户提示词模板
+            // Step2-2:用户提示词模板
         PromptTemplate promptTemplate = PromptTemplate.builder()
                 .template("给定的单词:{word}")
                 .build();
         // 等同于PromptTemplate promptTemplate1 = new PromptTemplate("给定的单词:{word}");
-        // Step2-2:为用户提示词模板添加参数
+            // Step2-2:为用户提示词模板添加参数
         promptTemplate.add("word", word);
 
         // Step3:模型调用并获取结果
@@ -76,6 +76,7 @@ public class SentenceConstructionNode implements NodeAction {
         PromptTemplate promptTemplate =  PromptTemplate.builder()
                 .template("给定的单词:{word}")
                 .build();
+        // 等同于PromptTemplate promptTemplate1 = new PromptTemplate("给定的单词:{word}");
         // Step4:为用户提示词模板添加参数
         promptTemplate.add("word", word);
 
@@ -100,15 +101,13 @@ public class SentenceConstructionNode implements NodeAction {
         String word = state.value("word", "");
 
         // Step2:创建提示词模板对应的类型消息
-        // Step2-1:
-            // 创建系统提示词模板
+            // Step2-1:创建系统提示词模板
         SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个英语造句专家，能够基于给定的单词进行造句。要求只返回最终造好的句子，不要返回其他信息。");
-            // 通过系统提示词模板生成完整系统消息
+            // Step2-2:通过系统提示词模板生成完整系统消息
         SystemMessage systemMessage = (SystemMessage) systemPromptTemplate.createMessage();
-        // Step2-2:
-            // 创建用户提示词模板
+            // Step2-3:创建用户提示词模板
         PromptTemplate promptTemplate = new PromptTemplate("给定的单词:{word}");
-            // 通过状态中的数据及用户提示词模板生成完整用户消息
+            // Step2-4:通过状态中的数据及用户提示词模板生成完整用户消息
         UserMessage userMessage = (UserMessage) promptTemplate.createMessage(Map.of("word", word));
 
         // Step3:模型调用并获取结果
@@ -131,12 +130,12 @@ public class SentenceConstructionNode implements NodeAction {
         String word = state.value("word", "");
 
         // Step2:创建提示词模板对应的类型消息
-        // Step2-1:创建系统提示词模板对应的系统消息（即SystemMessage）
+            // Step2-1:创建系统提示词模板对应的系统消息（即SystemMessage）
         SystemMessage systemMessage = (SystemMessage) SystemPromptTemplate.builder()
                 .template("你是一个英语造句专家，能够基于给定的单词进行造句。要求只返回最终造好的句子，不要返回其他信息。")
                 .build() // 创建系统提示词模板（即SystemPromptTemplate）
                 .createMessage(); // 通过系统提示词模板生成完整系统消息（即SystemMessage）
-        // Step2-2:创建用户提示词模板对应的用户消息（即UserMessage）
+            // Step2-2:创建用户提示词模板对应的用户消息（即UserMessage）
         UserMessage userMessage = (UserMessage) PromptTemplate.builder()
                 .template("给定的单词:{word}")
                 .build() // 创建用户提示词模板（即PromptTemplate）
