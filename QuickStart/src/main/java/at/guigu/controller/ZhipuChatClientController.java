@@ -18,6 +18,12 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 注意：
+ * 1.Pet pet = new Dog(); Dog dog = (Dog) pet; --- 可强转成功
+ * 2.Pet pet = new Pet(); Dog dog = (Dog) pet; --- 强转失败，会抛出ClassCastException
+ * 以上两点是SystemPromptTemplate无法使用builder生成实例的原因
+ */
 @RestController
 @RequestMapping("/chatclient")
 public class ZhipuChatClientController {
@@ -66,12 +72,11 @@ public class ZhipuChatClientController {
                 .build();
 
         // Step2：配置提示词模板对应的消息
-        // Step2-1：配置系统提示词模板对应的消息（即SystemMessage）
-        SystemMessage systemMessage = (SystemMessage) SystemPromptTemplate.builder()
-                .template("你是一个{systemPrompt}，你的名字是{name}")
-                .build()
-                .createMessage(Map.of("systemPrompt", systemPrompt, "name", name));
-        // Step2-2：配置用户提示词模板对应的消息（即UserMessage）
+            // Step2-1：配置系统提示词模板（即SystemPromptTemplate）
+        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个{systemPrompt}，你的名字是{name}");
+            // Step2-2：根据系统提示词模板生成完整的系统消息（即SystemMessage）
+        SystemMessage systemMessage = (SystemMessage) systemPromptTemplate.createMessage(Map.of("systemPrompt", systemPrompt, "name", name));
+            // Step2-2：配置用户提示词模板对应的消息（即UserMessage）
         UserMessage userMessage = (UserMessage) PromptTemplate.builder()
                 .template("请用{voice}的风格回答问题：{userQuestion}")
                 .build()
@@ -105,10 +110,8 @@ public class ZhipuChatClientController {
                 .build();
 
         // Step2：配置提示词模板
-            // Step2-1：配置系统提示词模板
-        SystemPromptTemplate systemPromptTemplate = (SystemPromptTemplate) SystemPromptTemplate.builder()
-                .template("你是一个{systemPrompt}，你的名字是{name}")
-                .build();
+            // Step2-1：配置系统提示词模板（即SystemPromptTemplate）
+        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个{systemPrompt}，你的名字是{name}");
         // 等同于SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个{systemPrompt}，你的名字是{name}");
             // Step2-2：为系统提示词模板添加参数
         systemPromptTemplate.add("systemPrompt", systemPrompt);
