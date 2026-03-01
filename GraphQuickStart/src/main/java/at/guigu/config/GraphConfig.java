@@ -18,7 +18,7 @@ public class GraphConfig {
 
     @Bean("simpleGraph")
     public CompiledGraph simpleGraph(ChatClient chatClient) throws GraphStateException {
-        // 定义状态更新策略工厂
+        // Step1：利用键策略工厂定义图中的状态有哪些数据以及这些数据的更新策略
         KeyStrategyFactory keyStrategyFactory = () -> {
             HashMap<String, KeyStrategy> keyStrategyHashMap = new HashMap<>();
             // 用户输入的单词，使用替换策略更新状态
@@ -30,7 +30,7 @@ public class GraphConfig {
             return keyStrategyHashMap;
         };
 
-        // 构建Graph工作流
+        // Step2：构建Graph工作流
         StateGraph stateGraph = new StateGraph(keyStrategyFactory)
                 // 添加造句节点，使用异步方式执行
                 .addNode("sentence_construction", node_async(new SentenceConstructionNode(chatClient)))
@@ -43,6 +43,7 @@ public class GraphConfig {
                 // 添加从翻译节点到结束节点的边
                 .addEdge("translation", StateGraph.END);
 
+        // Step3：返回编译后的状态图
         return stateGraph.compile();
     }
 

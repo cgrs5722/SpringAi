@@ -20,7 +20,7 @@ public class GraphController {
 
     @GetMapping("/invoke")
     public Map<String, Object> invoke(@RequestParam(name = "word") String word) throws GraphRunnerException {
-        // 执行工作流，传入初始状态(包含用户输入的单词)
+        // 执行Graph工作流，传入初始状态(包含用户输入的单词)
         Optional<OverAllState> overAllStateOptional = this.compiledGraph.call(Map.of("word", word));
 
         // 返回执行结果，如果执行失败则返回空Map
