@@ -27,22 +27,23 @@ public class ZhipuChatClientController {
 
     @GetMapping("/promptTemplate")
     public Book getEntityResponse(@RequestParam(name = "systemPrompt") String systemPrompt, @RequestParam(name = "name") String name, @RequestParam(name = "voice") String voice, @RequestParam(name = "userQuestion") String userQuestion) {
-        // 配置模型参数
-        // 配置模型参数
+        // Step1：配置模型参数
         ZhiPuAiChatOptions chatOptions = ZhiPuAiChatOptions.builder()
                 .maxTokens(15536)
                 .temperature(0.0)
                 .model("glm-4.5")
                 .build();
-        // 系统提示词
+        // Step2：配置提示词模板对应的消息
+        // Step2-1：配置系统提示词模板
         SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个{systemPrompt}，你的名字是{name}");
-        // 根据系统提示词生成完整系统消息
+        // Step2-2：根据系统提示词模板生成完整的系统消息
         SystemMessage systemMessage = (SystemMessage) systemPromptTemplate.createMessage(Map.of("systemPrompt", systemPrompt, "name", name));
-        // 用户提示词
+        // Step2-3：配置用户提示词模板
         PromptTemplate userPrompt = new PromptTemplate("请用{voice}的风格回答问题：{userQuestion}");
-        // 根据用户提示词生成完整用户消息
+        // Step2-4：根据用户提示词模板生成完整的用户消息
         UserMessage userMessage = (UserMessage) userPrompt.createMessage(Map.of("voice", voice, "userQuestion", userQuestion));
 
+        // Step3：模型调用并返回
         return chatClient.prompt() // 数组类型字段`messages`和模型参数共同组成了Prompt，因此可借助prompt来配置模型参数和消息
                 .messages(systemMessage, userMessage) // 配置用户消息及系统消息
                 .options(chatOptions) // 配置模型参数
@@ -50,32 +51,84 @@ public class ZhipuChatClientController {
                 .entity(Book.class); // 将模型返回数据映射到实体类Book中响应返回
     }
 
-    /*等同于
-    @GetMapping("/getEntityResponse")
-    public Book getEntityResponse(@RequestParam(name = "query") String query) {
-        // 配置messages
+    /**
+     * createMessage
+     * 等同于
+     */
+    @GetMapping("/getEntityResponse1")
+    public Book getEntityResponse1(@RequestParam(name = "systemPrompt") String systemPrompt, @RequestParam(name = "name") String name, @RequestParam(name = "voice") String voice, @RequestParam(name = "userQuestion") String userQuestion) {
+
+        // Step1：配置模型参数
+        ZhiPuAiChatOptions chatOptions = ZhiPuAiChatOptions.builder()
+                .maxTokens(15536)
+                .temperature(0.0)
+                .model("glm-4.5")
+                .build();
+
+        // Step2：配置提示词模板对应的消息
+        // Step2-1：配置系统提示词模板对应的消息（即SystemMessage）
         SystemMessage systemMessage = (SystemMessage) SystemPromptTemplate.builder()
                 .template("你是一个{systemPrompt}，你的名字是{name}")
                 .build()
                 .createMessage(Map.of("systemPrompt", systemPrompt, "name", name));
-
+        // Step2-2：配置用户提示词模板对应的消息（即UserMessage）
         UserMessage userMessage = (UserMessage) PromptTemplate.builder()
                 .template("请用{voice}的风格回答问题：{userQuestion}")
                 .build()
                 .createMessage(Map.of("voice", voice, "userQuestion", userQuestion));
 
-        // 配置模型参数
-        ZhiPuAiChatOptions chatOptions = ZhiPuAiChatOptions.builder()
-                .model("glm-4.5")
-                .maxTokens(15536)
-                .temperature(0.0)
-                .build();
-
+        // Step3：配置提示词
         Prompt prompt = new Prompt(List.of(systemMessage, userMessage), chatOptions);
+
+        // Step4：模型调用并返回
         return chatClient.prompt(prompt)
                 // 调用大模型
                 .call()
                 .entity(Book.class); // 将模型返回数据映射到实体类Book中响应返回
     }
-    */
+
+
+    /*--------------------------上述两个方法使用的是createMessage，下述方法使用的是add-----------------------------------------------------------*/
+
+    /**
+     * add
+     * 等同于
+     */
+    @GetMapping("/getEntityResponse2")
+    public Book getEntityResponse2(@RequestParam(name = "systemPrompt") String systemPrompt, @RequestParam(name = "name") String name, @RequestParam(name = "voice") String voice, @RequestParam(name = "userQuestion") String userQuestion) {
+
+        // Step1：配置模型参数
+        ZhiPuAiChatOptions chatOptions = ZhiPuAiChatOptions.builder()
+                .maxTokens(15536)
+                .temperature(0.0)
+                .model("glm-4.5")
+                .build();
+
+        // Step2：配置提示词模板
+            // Step2-1：配置系统提示词模板
+        SystemPromptTemplate systemPromptTemplate = (SystemPromptTemplate) SystemPromptTemplate.builder()
+                .template("你是一个{systemPrompt}，你的名字是{name}")
+                .build();
+        // 等同于SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个{systemPrompt}，你的名字是{name}");
+            // Step2-2：为系统提示词模板添加参数
+        systemPromptTemplate.add("systemPrompt", systemPrompt);
+        systemPromptTemplate.add("name", name);
+            // Step2-3：配置用户提示词模板
+        PromptTemplate promptTemplate = PromptTemplate.builder()
+                .template("请用{voice}的风格回答问题：{userQuestion}")
+                .build();
+        // 等同于PromptTemplate promptTemplate = new PromptTemplate("请用{voice}的风格回答问题：{userQuestion}");
+            // Step2-2：为用户提示词模板添加参数
+        promptTemplate.add("voice", voice);
+        promptTemplate.add("userQuestion", userQuestion);
+
+        // Step3：模型调用并返回
+            // PromptTemplate中的render()：将模板中的占位符（如 {name}）替换为实际参数值并生成最终的提示文本。
+        return chatClient.prompt() // 数组类型字段`messages`和模型参数共同组成了Prompt，因此可借助prompt来配置模型参数和消息
+                .system(systemPromptTemplate.render()) // 配置系统提示消息
+                .user(promptTemplate.render()) // 配置用户提示消息
+                .options(chatOptions) // 配置模型参数
+                .call() // 模型调用
+                .entity(Book.class); // 将模型返回数据映射到实体类Book中响应返回
+    }
 }
