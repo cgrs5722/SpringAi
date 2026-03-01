@@ -7,6 +7,9 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import java.util.Map;
 
+/**
+ * 节点2：翻译节点
+ */
 @RequiredArgsConstructor
 public class TranslationNode implements NodeAction {
 
