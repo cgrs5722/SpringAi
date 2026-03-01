@@ -17,6 +17,9 @@ import java.util.Map;
  * 注意：
  * 1.由于该节点需要借助模型进行造句，因此需要依赖注入ChatClient
  * 2.若某节点不需借助大模型，只需进行一些其它操作则可不注入ChatClient。（即根据实际情况决定是否注入）
+ * 3.Pet pet = new Dog(); Dog dog = (Dog) pet; --- 可强转成功
+ * 4.Pet pet = new Pet(); Dog dog = (Dog) pet; --- 强转失败，会抛出ClassCastException
+ * 以上3、4点是SystemPromptTemplate无法使用builder生成实例的原因
  */
 @RequiredArgsConstructor
 public class TranslationNode implements NodeAction {
@@ -33,10 +36,7 @@ public class TranslationNode implements NodeAction {
 
         // Step2:创建提示词模板，定义AI任务
             // Step2-1:系统提示词模板
-        SystemPromptTemplate systemPromptTemplate = (SystemPromptTemplate) SystemPromptTemplate.builder()
-                .template("你是一个英语翻译专家，能够对句子进行翻译。要求只返回翻译的结果不要返回其他信息。")
-                .build();
-        // 等同于SystemPromptTemplate systemPromptTemplate1 = new SystemPromptTemplate("你是一个英语翻译专家，能够对句子进行翻译。要求只返回翻译的结果不要返回其他信息。");
+        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个英语翻译专家，能够对句子进行翻译。要求只返回翻译的结果不要返回其他信息。");
             // Step2-2:用户提示词模板
         PromptTemplate promptTemplate = PromptTemplate.builder()
                 .template("要翻译的句子:{sentence}")
@@ -66,10 +66,10 @@ public class TranslationNode implements NodeAction {
         String sentence = state.value("sentence", "");
 
         // Step2:创建提示词模板对应的系统消息
-        SystemMessage systemMessage = (SystemMessage) SystemPromptTemplate.builder()
-                .template("你是一个英语翻译专家，能够对句子进行翻译。要求只返回翻译的结果不要返回其他信息。")
-                .build()
-                .createMessage();
+            // Step2-1:创建系统提示词模板（即SystemPromptTemplate）
+        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个英语翻译专家，能够对句子进行翻译。要求只返回翻译的结果不要返回其他信息。");
+            // Step2-2：通过系统提示词模板生成完整系统消息（即SystemMessage）
+        SystemMessage systemMessage = (SystemMessage) systemPromptTemplate.createMessage();
 
         // Step3:创建用户提示词模板
         PromptTemplate promptTemplate = PromptTemplate.builder()
@@ -129,12 +129,11 @@ public class TranslationNode implements NodeAction {
         String sentence = state.value("sentence", "");
 
         // Step2:创建提示词模板对应的类型消息
-            // Step2-1:创建系统提示词模板对应的系统消息（即SystemMessage）
-        SystemMessage systemMessage = (SystemMessage) SystemPromptTemplate.builder()
-                .template("你是一个英语翻译专家，能够对句子进行翻译。要求只返回翻译的结果不要返回其他信息。")
-                .build()
-                .createMessage();
-            // Step2-2:创建用户提示词模板对应的用户消息（即UserMessage）
+            // Step2-1:创建系统提示词模板（即SystemPromptTemplate）
+        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个英语翻译专家，能够对句子进行翻译。要求只返回翻译的结果不要返回其他信息。");
+            // Step2-2：通过系统提示词模板生成完整系统消息（即SystemMessage）
+        SystemMessage systemMessage = (SystemMessage) systemPromptTemplate.createMessage();
+            // Step2-3:创建用户提示词模板对应的用户消息（即UserMessage）
         UserMessage userMessage = (UserMessage) PromptTemplate.builder()
                 .template("要翻译的句子:{sentence}")
                 .build()
