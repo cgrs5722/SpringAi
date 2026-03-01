@@ -39,9 +39,9 @@ public class SentenceConstructionNode implements NodeAction {
         // 等同于SystemPromptTemplate systemPromptTemplate1 = new SystemPromptTemplate("你是一个英语造句专家，能够基于给定的单词进行造句。要求只返回最终造好的句子，不要返回其他信息。");
         // Step2-2:用户提示词模板
         PromptTemplate promptTemplate = PromptTemplate.builder()
-                .template("你是一个英语造句专家，能够基于给定的单词进行造句。要求只返回最终造好的句子，不要返回其他信息。给定的单词:{word}")
+                .template("给定的单词:{word}")
                 .build();
-        // 等同于PromptTemplate promptTemplate1 = new PromptTemplate("你是一个英语造句专家，能够基于给定的单词进行造句。要求只返回最终造好的句子，不要返回其他信息。给定的单词:{word}");
+        // 等同于PromptTemplate promptTemplate1 = new PromptTemplate("给定的单词:{word}");
         // Step2-2:为用户提示词模板添加参数
         promptTemplate.add("word", word);
 
