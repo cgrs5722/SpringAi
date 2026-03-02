@@ -18,6 +18,7 @@ import java.util.Map;
  * 3.Pet pet = new Dog(); Dog dog = (Dog) pet; --- 可强转成功
  * 4.Pet pet = new Pet(); Dog dog = (Dog) pet; --- 强转失败，会抛出ClassCastException
  * 以上3、4点是SystemPromptTemplate无法使用builder生成实例的原因
+ * 5.String中的trim()方法：去除字符串首尾的空白字符（包括空格、制表符、换行符等）
  */
 @RequiredArgsConstructor
 public class EvaluateJokesNode implements NodeAction {
@@ -54,7 +55,7 @@ public class EvaluateJokesNode implements NodeAction {
                 .content();
 
         // Step4:返回结果（注意：会将结果自动合并到工作流的状态中）
-        return Map.of("evaluate", evaluateResult);
+        return Map.of("evaluate", evaluateResult.trim());
     }
 
     /**
@@ -91,7 +92,7 @@ public class EvaluateJokesNode implements NodeAction {
                 .content();
 
         // Step6:返回结果（注意：会将结果自动合并到工作流的状态中）
-        return Map.of("evaluate", evaluateResult);
+        return Map.of("evaluate", evaluateResult.trim());
     }
 
     /**
@@ -121,7 +122,7 @@ public class EvaluateJokesNode implements NodeAction {
                 .content();
 
         // Step4:返回结果（注意：会将结果自动合并到工作流的状态中）
-        return Map.of("evaluate", evaluateResult);
+        return Map.of("evaluate", evaluateResult.trim());
     }
 
     /**
@@ -152,7 +153,7 @@ public class EvaluateJokesNode implements NodeAction {
                 .content();
 
         // Step4:返回结果（注意：会将结果自动合并到工作流的状态中）
-        return Map.of("evaluate", evaluateResult);
+        return Map.of("evaluate", evaluateResult.trim());
     }
 
 }
