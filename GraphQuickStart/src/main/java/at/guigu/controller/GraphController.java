@@ -19,9 +19,9 @@ public class GraphController {
     private final CompiledGraph compiledGraph;
 
     @GetMapping("/invoke")
-    public Map<String, Object> invoke(@RequestParam(name = "word") String word) throws GraphRunnerException {
-        // 执行Graph工作流，传入初始状态(包含用户输入的单词)
-        Optional<OverAllState> overAllStateOptional = this.compiledGraph.call(Map.of("word", word));
+    public Map<String, Object> invoke(@RequestParam(name = "topic") String topic) throws GraphRunnerException {
+        // 执行Graph工作流，传入初始状态(包含用户输入的主题)
+        Optional<OverAllState> overAllStateOptional = this.compiledGraph.call(Map.of("topic", topic));
 
         // 返回执行结果，如果执行失败则返回空Map
         return overAllStateOptional.map(OverAllState::data).orElse(Map.of());
