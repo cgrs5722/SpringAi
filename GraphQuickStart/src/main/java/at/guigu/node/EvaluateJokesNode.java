@@ -35,9 +35,7 @@ public class EvaluateJokesNode implements NodeAction {
 
         // Step2:创建提示词模板，定义AI任务
             // Step2-1:系统提示词模板
-        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个笑话评分专家，能够基于笑话的搞笑程度给出0到10的打分。然后基于分数进行评价。" +
-                "如果大于等于5分评价:优秀 否则评价:不够优秀\n" +
-                "要求结果只返回最后的评价，不要其他信息。");
+        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个笑话评分专家，能够基于笑话的搞笑程度给出0到10的打分。要求只返回整数评分，不要其他信息。");
             // Step2-2:用户提示词模板
         PromptTemplate promptTemplate = PromptTemplate.builder()
                 .template("要评分的笑话:{joke}")
@@ -68,9 +66,7 @@ public class EvaluateJokesNode implements NodeAction {
 
         // Step2:创建提示词模板对应的系统消息
             // Step2-1:创建系统提示词模板（即SystemPromptTemplate）
-        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个笑话评分专家，能够基于笑话的搞笑程度给出0到10的打分。然后基于分数进行评价。" +
-                "如果大于等于5分评价:优秀 否则评价:不够优秀\n" +
-                "要求结果只返回最后的评价，不要其他信息。");
+        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个笑话评分专家，能够基于笑话的搞笑程度给出0到10的打分。要求只返回整数评分，不要其他信息。");
             // Step2-2：通过系统提示词模板生成完整系统消息（即SystemMessage）
         SystemMessage systemMessage = (SystemMessage) systemPromptTemplate.createMessage();
 
@@ -105,9 +101,7 @@ public class EvaluateJokesNode implements NodeAction {
 
         // Step2:创建提示词模板对应的类型消息
             // Step2-1:创建系统提示词模板
-        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个笑话评分专家，能够基于笑话的搞笑程度给出0到10的打分。然后基于分数进行评价。" +
-                "如果大于等于5分评价:优秀 否则评价:不够优秀\n" +
-                "要求结果只返回最后的评价，不要其他信息。");
+        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个笑话评分专家，能够基于笑话的搞笑程度给出0到10的打分。要求只返回整数评分，不要其他信息。");
             // Step2-2:通过系统提示词模板生成完整系统消息
         SystemMessage systemMessage = (SystemMessage) systemPromptTemplate.createMessage();
             // Step2-3:创建用户提示词模板
@@ -135,9 +129,7 @@ public class EvaluateJokesNode implements NodeAction {
 
         // Step2:创建提示词模板对应的类型消息
             // Step2-1:创建系统提示词模板（即SystemPromptTemplate）
-        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个笑话评分专家，能够基于笑话的搞笑程度给出0到10的打分。然后基于分数进行评价。" +
-                "如果大于等于5分评价:优秀 否则评价:不够优秀\n" +
-                "要求结果只返回最后的评价，不要其他信息。");
+        SystemPromptTemplate systemPromptTemplate = new SystemPromptTemplate("你是一个笑话评分专家，能够基于笑话的搞笑程度给出0到10的打分。要求只返回整数评分，不要其他信息。");
             // Step2-2：通过系统提示词模板生成完整系统消息（即SystemMessage）
         SystemMessage systemMessage = (SystemMessage) systemPromptTemplate.createMessage();
             // Step2-3:创建用户提示词模板对应的用户消息（即UserMessage）
